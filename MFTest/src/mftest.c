@@ -47,6 +47,10 @@ static void MeshCallbackDepthPrePass(void* _state, MFMat4 transform, const MFMes
         .model = transform
     };
 
+
+    MFResourceSet** set = &component->model.meshes[meshIdx].mat.set;
+    mfResourceSetsBind(1, 1, set, pipeline);
+
     mfPipelinePushConstant(pipeline, MF_SHADER_STAGE_VERTEX | MF_SHADER_STAGE_FRAGMENT, 0, sizeof(PushConstantData), &modelData);
 
     MF_PROFILE_ZONE_END(__temp);
@@ -251,7 +255,8 @@ static void CreatePipeline(MFTState* state) {
     };
 
     MFResourceSetLayout* depthPrePassLayouts[] = {
-        state->camLightLayout
+        state->camLightLayout,
+        state->matLayout
     };
 
     // FS Pipeline
