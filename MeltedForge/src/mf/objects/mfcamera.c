@@ -20,11 +20,11 @@ void default_update(MFCamera* camera, f64 deltaTime, void* userData) {
             moved = true;
         }
         if(mfInputIsKeyPressed(camera->window, MF_KEY_A)) {
-            pos = mfVec3Add(pos, mfVec3MulScalar(camera->right, camera->speed * (f32)deltaTime));
+            pos = mfVec3Sub(pos, mfVec3MulScalar(camera->right, camera->speed * (f32)deltaTime));
             moved = true;
         }
         if(mfInputIsKeyPressed(camera->window, MF_KEY_D)) {
-            pos = mfVec3Sub(pos, mfVec3MulScalar(camera->right, camera->speed * (f32)deltaTime));
+            pos = mfVec3Add(pos, mfVec3MulScalar(camera->right, camera->speed * (f32)deltaTime));
             moved = true;
         }
         if(mfInputIsKeyPressed(camera->window, MF_KEY_SPACE)) {
@@ -86,8 +86,8 @@ void default_update(MFCamera* camera, f64 deltaTime, void* userData) {
     
     // Update to the matrices & vectors
     {
-        camera->right = mfVec3Normalize(mfVec3Cross((MFVec3){0, 1, 0}, camera->front));
-        camera->up = mfVec3Normalize(mfVec3Cross(camera->front, camera->right));
+        camera->right = mfVec3Normalize(mfVec3Cross(camera->front, (MFVec3){0, 1, 0}));
+        camera->up = mfVec3Normalize(mfVec3Cross(camera->right, camera->front));
         
         if(!moved)
             return;
